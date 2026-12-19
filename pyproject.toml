@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-lakehouse-evals"
+version = "0.1.0"
+description = "Local-first clinical data + AI evaluation lakehouse mirroring Databricks medallion, Unity Catalog, MLflow, and Apps patterns with Delta Lake"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.1",
+    "pyarrow>=14",
+    "pydantic>=2.5",
+    "deltalake>=0.15",
+]
+
+[project.optional-dependencies]
+spark = ["pyspark==3.5.3", "delta-spark==3.2.0"]
+tracking = ["mlflow>=2.10"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

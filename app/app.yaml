@@ -1,0 +1,11 @@
+# Databricks Apps deployment descriptor.
+# On a Databricks workspace this declares the app entry point; locally the
+# same app runs via `python app/app.py`.
+command:
+  - python
+  - app/app.py
+env:
+  - name: LAKEHOUSE_ROOT
+    value: lakehouse
+  - name: LAKEHOUSE_ENGINE
+    value: auto

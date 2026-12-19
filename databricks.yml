@@ -1,0 +1,28 @@
+# Databricks Asset Bundle descriptor (deployment mapping).
+# This project runs locally without a workspace. This bundle records how
+# the same assets map onto a Databricks workspace: the medallion pipeline
+# as a Lakeflow/Workflows job, tables in Unity Catalog, and the dashboard
+# as a Databricks App. It is a deployment descriptor, not a claim of a
+# deployed workspace.
+bundle:
+  name: clinical-lakehouse-evals
+
+resources:
+  jobs:
+    clinical_medallion_pipeline:
+      name: clinical-medallion-pipeline
+      tasks:
+        - task_key: run_pipeline
+          spark_python_task:
+            python_file: ./scripts/run_pipeline.py
+            parameters: ["--engine", "spark"]
+        - task_key: run_evals
+          depends_on:
+            - task_key: run_pipeline
+          spark_python_task:
+            python_file: ./scripts/run_evals.py
+            parameters: ["--engine", "spark"]
+  apps:
+    pipeline_dashboard:
+      name: clinical-lakehouse-dashboard
+      source_code_path: ./app
